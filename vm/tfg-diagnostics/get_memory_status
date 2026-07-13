@@ -1,0 +1,5 @@
+#!/bin/bash
+set -euo pipefail
+/usr/bin/free -h
+echo
+/bin/ps aux --sort=-%mem | /usr/bin/head -15

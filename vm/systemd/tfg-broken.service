@@ -1,0 +1,9 @@
+[Unit]
+Description=TFG Broken Service - servei de prova que falla en arrencar
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/tfg-broken-start
+
+[Install]
+WantedBy=multi-user.target

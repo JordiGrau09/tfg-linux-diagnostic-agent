@@ -1,0 +1,27 @@
+#!/bin/bash
+
+# Mostra l'estat de paquets, serveis d'actualització i bloquejos APT/DPKG.
+# Aquest script és de només lectura i està pensat per ser executat per l'usuari diagbot via sudoers.
+
+echo "=== Paquets actualitzables ==="
+/usr/bin/apt list --upgradable 2>/dev/null | /usr/bin/head -50 || true
+
+echo
+echo "=== Estat apt-daily.service ==="
+/bin/systemctl status apt-daily.service --no-pager || true
+
+echo
+echo "=== Estat apt-daily-upgrade.service ==="
+/bin/systemctl status apt-daily-upgrade.service --no-pager || true
+
+echo
+echo "=== Fitxers de lock APT/DPKG ==="
+/bin/ls -l /var/lib/dpkg/lock* /var/lib/apt/lists/lock /var/cache/apt/archives/lock 2>/dev/null || true
+
+echo
+echo "=== Processos que utilitzen locks ==="
+/usr/bin/fuser -v /var/lib/dpkg/lock-frontend /var/lib/dpkg/lock /var/lib/apt/lists/lock /var/cache/apt/archives/lock 2>&1 || true
+
+echo
+echo "=== Processos apt/dpkg actius ==="
+/bin/ps aux | /bin/grep -E 'apt|dpkg|hold_apt_lock' | /bin/grep -v grep || true

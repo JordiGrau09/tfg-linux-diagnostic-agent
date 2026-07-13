@@ -1,0 +1,3 @@
+#!/bin/bash
+echo "Error simulat: falta un fitxer de configuració requerit" >&2
+exit 1

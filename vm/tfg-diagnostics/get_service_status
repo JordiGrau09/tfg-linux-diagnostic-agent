@@ -1,0 +1,13 @@
+#!/bin/bash
+set -euo pipefail
+SERVICE="${1:-nginx}"
+
+case "$SERVICE" in
+  nginx|ssh|cron|tfg-broken)
+    /bin/systemctl status "$SERVICE" --no-pager
+    ;;
+  *)
+    echo "Servei no permès"
+    exit 1
+    ;;
+esac

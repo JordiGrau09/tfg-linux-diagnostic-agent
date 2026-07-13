@@ -1,0 +1,13 @@
+#!/bin/bash
+set -euo pipefail
+TARGET="${1:-/var}"
+
+case "$TARGET" in
+  /|/var|/var/log|/home|/opt|/mnt|/mnt/testdisk)
+    /usr/bin/du -xhd1 "$TARGET" 2>/dev/null | /usr/bin/sort -hr | /usr/bin/head -20
+    ;;
+  *)
+    echo "Ruta no permesa"
+    exit 1
+    ;;
+esac

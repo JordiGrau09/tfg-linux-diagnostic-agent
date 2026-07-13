@@ -1,0 +1,6 @@
+diagbot ALL=(root) NOPASSWD: /usr/local/sbin/tfg-diagnostics/get_disk_usage
+diagbot ALL=(root) NOPASSWD: /usr/local/sbin/tfg-diagnostics/get_large_directories
+diagbot ALL=(root) NOPASSWD: /usr/local/sbin/tfg-diagnostics/get_service_status
+diagbot ALL=(root) NOPASSWD: /usr/local/sbin/tfg-diagnostics/get_service_logs
+diagbot ALL=(root) NOPASSWD: /usr/local/sbin/tfg-diagnostics/get_memory_status
+diagbot ALL=(root) NOPASSWD: /usr/local/sbin/tfg-diagnostics/get_package_status
