@@ -1,0 +1,31 @@
+﻿# Secrets i claus
+*.key
+*.pem
+*.ppk
+.env
+.env.*
+secrets.*
+authorized_keys
+
+# Màquines virtuals
+*.vdi
+*.vbox
+*.vbox-prev
+*.ova
+*.iso
+
+# Logs i sortides locals
+*.log
+logs/
+output/
+tmp/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Sistema
+.DS_Store
+Thumbs.db
